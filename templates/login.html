@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Wildlife AI{% endblock %}
+
+{% block content %}
+<div class="glass-card animate-fade" style="max-width: 500px; margin: 0 auto;">
+    <h2 style="margin-bottom: 2rem; text-align: center; color: var(--primary);">Welcome Back</h2>
+    <form method="POST">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #ccc;">Email Address</label>
+            <input type="email" name="email" required placeholder="name@example.com"
+                style="width: 100%; padding: 1rem; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white;">
+        </div>
+        <div style="margin-bottom: 2rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #ccc;">Password</label>
+            <input type="password" name="password" required placeholder="••••••••"
+                style="width: 100%; padding: 1rem; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            <i class="fas fa-sign-in-alt"></i> Access Dashboard
+        </button>
+    </form>
+    <p style="margin-top: 2rem; text-align: center; color: #aaa;">
+        New here? <a href="{{ url_for('signup') }}" style="color: var(--primary); text-decoration: none;">Create an
+            account</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Results: {{ info.common_name }} - Wildlife AI{% endblock %}
+
+{% block content %}
+<div class="animate-fade">
+    <div
+        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+        <div>
+            <span
+                style="background: var(--primary); color: white; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; display: inline-block;">
+                {{ info.category }} Identified
+            </span>
+            <h1 style="font-size: 3.5rem; margin: 0;">{{ info.common_name }}</h1>
+            <p style="font-style: italic; color: #aaa; font-size: 1.2rem;">Scientific Name: <span
+                    style="color: var(--primary);">{{ info.scientific_name }}</span></p>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+            <a href="{{ url_for('download_pdf', name=info.common_name) }}" class="btn btn-primary"
+                style="background: linear-gradient(45deg, #e67e22, #d35400);">
+                <i class="fas fa-file-pdf"></i> Download PDF
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn"
+                style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white;">
+                <i class="fas fa-arrow-left"></i> New Detection
+            </a>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+            <!-- Main Info -->
+            <div class="glass-card" style="border-top: 4px solid var(--primary);">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> About this
+                    Organism</h3>
+                <p style="line-height: 1.8; color: #eee; font-size: 1.1rem; text-align: justify;">{{ info.summary }}</p>
+            </div>
+
+            <!-- Distribution & Location Detail (New) -->
+            <div class="glass-card" style="border-top: 4px solid #3498db;">
+                <h3 style="color: #3498db; margin-bottom: 1rem;"><i class="fas fa-globe-americas"></i> Geographical
+                    Distribution (Location)</h3>
+                <div
+                    style="padding: 1rem; background: rgba(52, 152, 219, 0.1); border-radius: 10px; margin-bottom: 1rem;">
+                    <p style="line-height: 1.6; color: #fff; font-size: 1rem;">{{ info.distribution }}</p>
+                </div>
+                <p style="font-size: 0.85rem; color: #aaa;"><i class="fas fa-map-marker-alt"></i> This data covers
+                    regions, countries, and specific states where the organism is commonly found.</p>
+            </div>
+
+            <!-- Detailed Stats Grid -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div class="glass-card">
+                    <h3 style="color: #f1c40f; margin-bottom: 1rem;"><i class="fas fa-mountain"></i> Natural Habitat
+                    </h3>
+                    <p style="line-height: 1.6; font-size: 0.95rem; color: #ddd;">{{ info.habitat }}</p>
+                </div>
+                <div class="glass-card">
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;"><i class="fas fa-hourglass-half"></i> Average
+                        Lifespan</h3>
+                    <p style="line-height: 1.6; font-size: 0.95rem; color: #ddd;">{{ info.lifespan }}</p>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="color: #9b59b6; margin-bottom: 1rem;"><i class="fas fa-dna"></i> Physical Characteristics
+                </h3>
+                <p style="line-height: 1.6; color: #ddd;">{{ info.characteristics }}</p>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="color: #1abc9c; margin-bottom: 1rem;"><i class="fas fa-brain"></i> Behavior & Lifestyle</h3>
+                <p style="line-height: 1.6; color: #ddd;">{{ info.behavior }}</p>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+            <!-- Food Habits -->
+            <div class="glass-card" style="border-left: 6px solid #f1c40f;">
+                <h3 style="color: #f1c40f; margin-bottom: 1.5rem;"><i class="fas fa-utensils"></i> Food Habits</h3>
+                <div
+                    style="background: rgba(241, 196, 15, 0.2); padding: 0.8rem 1rem; border-radius: 8px; margin-bottom: 1.5rem; text-align: center;">
+                    <strong style="font-size: 1.2rem; color: #f1c40f;">{{ info.diet_type }}</strong>
+                </div>
+                <p style="line-height: 1.6; font-size: 0.95rem; color: #ddd;">{{ info.food_habits }}</p>
+            </div>
+
+            <!-- Environmental Role -->
+            <div class="glass-card" style="border-left: 6px solid var(--primary);">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-leaf"></i> Ecological Role</h3>
+                <p style="line-height: 1.6; font-size: 0.95rem; color: #ddd;">{{ info.ecological_role }}</p>
+            </div>
+
+            <!-- Benefits & Uses -->
+            <div class="glass-card" style="border-left: 6px solid #3498db;">
+                <h3 style="color: #3498db; margin-bottom: 1rem;"><i class="fas fa-hands-helping"></i> Human & Eco
+                    Benefits</h3>
+                <p style="line-height: 1.6; font-size: 0.95rem; color: #ddd;">{{ info.benefits }}</p>
+            </div>
+
+            <!-- Harmful Effects -->
+            <div class="glass-card" style="border-left: 6px solid var(--accent);">
+                <h3 style="color: var(--accent); margin-bottom: 1rem;"><i class="fas fa-exclamation-triangle"></i>
+                    Potential Risks</h3>
+                <p style="line-height: 1.6; font-size: 0.95rem; color: #ddd;">{{ info.harmful_effects }}</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recommendations -->
+    <div class="glass-card"
+        style="margin-top: 3rem; background: linear-gradient(to right, rgba(46, 204, 113, 0.1), rgba(52, 152, 219, 0.1));">
+        <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-project-diagram"></i> Ecosystem Suggestions</h3>
+        <p style="margin-bottom: 1.5rem; color: #ccc;">Similar species or organisms that share this habitat and
+            ecosystem:</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            {% for item in info.similar_species %}
+            <a href="{{ url_for('result', name=item) }}"
+                style="background: rgba(46, 204, 113, 0.2); padding: 0.8rem 2rem; border-radius: 50px; border: 1px solid var(--primary); font-weight: 500; color: white; text-decoration: none; transition: 0.3s; display: inline-block;"
+                onmouseover="this.style.background='var(--primary)'"
+                onmouseout="this.style.background='rgba(46, 204, 113, 0.2)'">
+                {{ item }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

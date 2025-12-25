@@ -1,0 +1,11 @@
+flask
+flask-sqlalchemy
+flask-login
+werkzeug
+tensorflow
+numpy
+pillow
+wikipedia-api
+requests
+python-dotenv
+fpdf2

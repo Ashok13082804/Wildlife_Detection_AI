@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Signup - Wildlife AI{% endblock %}
+
+{% block content %}
+<div class="glass-card animate-fade" style="max-width: 500px; margin: 0 auto;">
+    <h2 style="margin-bottom: 2rem; text-align: center; color: var(--primary);">Join the System</h2>
+    <form method="POST">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #ccc;">Email Address</label>
+            <input type="email" name="email" required placeholder="name@example.com"
+                style="width: 100%; padding: 1rem; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white;">
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #ccc;">Password</label>
+            <input type="password" name="password" required placeholder="••••••••"
+                style="width: 100%; padding: 1rem; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white;">
+        </div>
+        <div style="margin-bottom: 2rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #ccc;">Confirm Password</label>
+            <input type="password" name="confirm_password" required placeholder="••••••••"
+                style="width: 100%; padding: 1rem; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            <i class="fas fa-user-plus"></i> Register Account
+        </button>
+    </form>
+    <p style="margin-top: 2rem; text-align: center; color: #aaa;">
+        Already have an account? <a href="{{ url_for('login') }}"
+            style="color: var(--primary); text-decoration: none;">Login here</a>
+    </p>
+</div>
+{% endblock %}
