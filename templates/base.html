@@ -1,198 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Wildlife AI Detection{% endblock %}</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Premium Styles -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <style>
-        :root {
-            --primary: #2ecc71;
-            --secondary: #3498db;
-            --accent: #e74c3c;
-            --dark: #1a1a1a;
-            --light: #f5f5f5;
-            --glass: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --text-glow: 0 0 10px rgba(46, 204, 113, 0.5);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            min-height: 100vh;
-            color: white;
-            overflow-x: hidden;
-        }
-
-        .navbar {
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--glass-border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--primary);
-            text-shadow: var(--text-glow);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.3s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 3rem auto;
-            padding: 0 2rem;
-        }
-
-        .glass-card {
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 2.5rem;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
-
-        .btn {
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.4s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(45deg, var(--primary), #27ae60);
-            color: white;
-            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.6);
-        }
-
-        .alert {
-            padding: 1rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-            background: rgba(231, 76, 60, 0.2);
-            border: 1px solid rgba(231, 76, 60, 0.3);
-            color: #ff9f89;
-        }
-
-        footer {
-            text-align: center;
-            padding: 3rem;
-            background: rgba(0, 0, 0, 0.2);
-            margin-top: 5rem;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fade {
-            animation: fadeIn 0.8s ease forwards;
-        }
-    </style>
     {% block extra_css %}{% endblock %}
 </head>
 
 <body>
-    <nav class="navbar">
-        <a href="/" class="logo">Wildlife <span style="color:white">AI</span></a>
+    <!-- Top Navigation -->
+    <nav class="navbar animate-up">
+        <a href="{{ url_for('index') }}" class="logo">
+            <i class="fas fa-leaf" style="color: var(--primary);"></i>
+            Wildlife <span class="text-gradient">AI</span>
+        </a>
         <ul class="nav-links">
             {% if current_user.is_authenticated %}
-            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
-            <li><a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            <li><a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a></li>
+            <li><a href="{{ url_for('history') }}" class="{% if request.endpoint == 'history' %}active{% endif %}">History</a></li>
+            <li><a href="{{ url_for('analytics') }}" class="{% if request.endpoint == 'analytics' %}active{% endif %}">Analytics</a></li>
+            <li><a href="{{ url_for('admin') }}" class="{% if request.endpoint == 'admin' %}active{% endif %}">Database</a></li>
+            <li><a href="{{ url_for('profile') }}" class="{% if request.endpoint == 'profile' %}active{% endif %}"><i class="fas fa-user-circle"></i> {{ current_user.username or 'Profile' }}</a></li>
+            <li><a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i></a></li>
             {% else %}
             <li><a href="{{ url_for('login') }}">Login</a></li>
-            <li><a href="{{ url_for('signup') }}">Signup</a></li>
+            <li><a href="{{ url_for('signup') }}" class="btn btn-primary" style="padding: 0.5rem 1.5rem; color: white;">Sign Up</a></li>
             {% endif %}
+            <li><button id="theme-toggle" style="background: none; border: none; color: var(--text-primary); cursor: pointer; font-size: 1.2rem;"><i class="fas fa-sun"></i></button></li>
         </ul>
     </nav>
 
-    <div class="container">
-        {% with messages = get_flashed_messages() %}
+    <!-- Main Container -->
+    <main style="max-width: 1300px; margin: 3rem auto; padding: 0 2rem; min-height: 80vh;">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
-        {% for message in messages %}
-        <div class="alert animate-fade">{{ message }}</div>
-        {% endfor %}
+            {% for category, message in messages %}
+            <div class="glass-panel animate-up" style="padding: 1rem 1.5rem; margin-bottom: 2rem; border-left: 4px solid {% if category == 'error' %}var(--accent){% else %}var(--primary){% endif %};">
+                <p style="font-weight: 500;">
+                    <i class="fas {% if category == 'error' %}fa-exclamation-circle{% else %}fa-check-circle{% endif %}"></i> 
+                    {{ message }}
+                </p>
+            </div>
+            {% endfor %}
         {% endif %}
         {% endwith %}
 
+        <!-- Dynamic Content -->
         {% block content %}{% endblock %}
-    </div>
+    </main>
 
-    <footer>
-        <p>&copy; 2025 Wildlife Detection AI System. All Rights Reserved.</p>
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 3rem; margin-top: 5rem; border-top: 1px solid var(--surface-border);">
+        <p style="color: var(--text-secondary);">&copy; 2026 AI Wildlife Identification System. Operating 100% Offline.</p>
     </footer>
 
+    <!-- Main JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     {% block extra_js %}{% endblock %}
 </body>
 

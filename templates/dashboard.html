@@ -1,58 +1,83 @@
 {% extends "base.html" %}
 
-{% block title %}Detection Dashboard - Wildlife AI{% endblock %}
+{% block title %}Dashboard - Wildlife AI{% endblock %}
 
 {% block content %}
-<div class="animate-fade">
-    <header style="text-align: center; margin-bottom: 4rem;">
-        <h1
-            style="font-size: 3rem; margin-bottom: 1rem; background: linear-gradient(to right, #2ecc71, #3498db); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
-            Wildlife Detection Engine</h1>
-        <p style="color: #ccc; font-size: 1.2rem;">Upload an image or search by name to identify living organisms using
-            advanced AI.</p>
+<div class="animate-up">
+    <header style="text-align: center; margin-bottom: 3rem;">
+        <h1 class="text-gradient" style="font-size: 3.5rem; margin-bottom: 1rem; line-height: 1.2;">Offline Wildlife Detection</h1>
+        <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+            Upload an image to identify living organisms and retrieve rich biological data completely offline.
+        </p>
     </header>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-        <!-- Upload Section -->
-        <div class="glass-card">
-            <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-upload" style="color: var(--primary);"></i> AI Image
-                Upload</h3>
-            <form action="{{ url_for('dashboard') }}" method="POST" enctype="multipart/form-data">
-                <div style="border: 2px dashed var(--glass-border); padding: 3rem; text-align: center; border-radius: 15px; margin-bottom: 1.5rem; transition: 0.3s; cursor: pointer;"
-                    onclick="document.getElementById('image-input').click()"
-                    onmouseover="this.style.borderColor='var(--primary)'"
-                    onmouseout="this.style.borderColor='var(--glass-border)'">
-                    <i class="fas fa-cloud-upload-alt"
-                        style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
-                    <p>Click to select or drag and drop image</p>
-                    <input type="file" name="image" id="image-input" hidden accept="image/*"
-                        onchange="this.form.submit()">
+    <div class="grid-2">
+        <!-- AI Vision Upload -->
+        <div class="glass-panel delay-1">
+            <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-camera-retro text-gradient"></i> AI Vision Upload
+            </h3>
+            
+            <form action="{{ url_for('dashboard') }}" method="POST" enctype="multipart/form-data" id="upload-form">
+                <!-- Dropzone -->
+                <div class="dropzone" id="dropzone">
+                    <div id="preview-container">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-primary);">Drag & drop an image here</p>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Supports JPG, PNG, WEBP</p>
+                    </div>
                 </div>
-            </form>
-            <p style="font-size: 0.9rem; color: #888; text-align: center;">Supported: JPG, PNG, WEBP (Max 16MB)</p>
-        </div>
-
-        <!-- Search Section -->
-        <div class="glass-card">
-            <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-search" style="color: var(--secondary);"></i> Search
-                Organism</h3>
-            <form action="{{ url_for('dashboard') }}" method="POST">
-                <div style="margin-bottom: 1.5rem;">
-                    <label style="display: block; margin-bottom: 0.5rem; color: #ccc;">Enter Animal/Bird/Insect
-                        Name</label>
-                    <input type="text" name="organism_search"
-                        placeholder="e.g. Bengal Tiger, Blue Jay, Monarch Butterfly" required
-                        style="width: 100%; padding: 1.2rem; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white; font-size: 1rem;">
+                <input type="file" name="image" id="image-input" hidden accept="image/*">
+                
+                <div style="margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-secondary); font-size: 0.9rem;">
+                        <input type="checkbox" name="enhance" style="accent-color: var(--primary); width: 16px; height: 16px;">
+                        Enable Image Preprocessing (Contrast & Sharpen)
+                    </label>
                 </div>
-                <button type="submit" class="btn btn-primary"
-                    style="width: 100%; justify-content: center; background: linear-gradient(45deg, var(--secondary), #2980b9);">
-                    <i class="fas fa-microchip"></i> Analyze Organism
+                
+                <button type="submit" class="btn btn-primary" id="analyze-btn" style="width: 100%; margin-top: 1.5rem; display: none;">
+                    <i class="fas fa-microchip"></i> Detect & Analyze
                 </button>
             </form>
-            <div
-                style="margin-top: 2rem; padding: 1rem; background: rgba(52, 152, 219, 0.1); border-radius: 10px; border: 1px solid rgba(52, 152, 219, 0.2);">
-                <p style="font-size: 0.85rem; color: #add8e6;"><i class="fas fa-info-circle"></i> Tip: Use specific
-                    names like "African Elephant" for better accuracy.</p>
+        </div>
+
+        <!-- RAG Database Search -->
+        <div class="glass-panel delay-2">
+            <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-search" style="color: var(--secondary);"></i> Knowledge Base Search
+            </h3>
+            <form action="{{ url_for('dashboard') }}" method="POST">
+                <div class="form-group">
+                    <label>Search Species Database</label>
+                    <input type="text" name="organism_search" class="form-control" placeholder="e.g. Tiger, Eagle, Monarch Butterfly" required autocomplete="off">
+                </div>
+                
+                <div style="background: rgba(52, 152, 219, 0.1); border-left: 4px solid var(--secondary); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                        <i class="fas fa-info-circle" style="color: var(--secondary);"></i> 
+                        Searches the local RAG vector store for offline encyclopedia entries.
+                    </p>
+                </div>
+                
+                <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                    <i class="fas fa-book-open"></i> Retrieve Data
+                </button>
+            </form>
+            
+            <div style="margin-top: 2rem; border-top: 1px solid var(--surface-border); padding-top: 1.5rem;">
+                <h4 style="margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.95rem;">Recent Offline Detections</h4>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    {% if recent_history %}
+                        {% for h in recent_history %}
+                        <a href="{{ url_for('view_result', detection_id=h.id) }}" class="badge badge-primary" style="text-decoration: none;">
+                            {{ h.organism_name }}
+                        </a>
+                        {% endfor %}
+                    {% else %}
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">No recent history available.</p>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </div>

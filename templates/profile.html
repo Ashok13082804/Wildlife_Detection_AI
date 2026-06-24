@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Profile - Wildlife AI{% endblock %}
+{% block content %}
+<div class="animate-up glass-panel" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="text-gradient" style="margin-bottom: 2rem; text-align: center;"><i class="fas fa-user-circle"></i> User Profile</h2>
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--primary-glow); display: inline-flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+            {{ current_user.email[0].upper() }}
+        </div>
+        <h4>{{ current_user.username or 'Nature Explorer' }}</h4>
+        <p style="color: var(--text-secondary);">{{ current_user.email }}</p>
+    </div>
+    <form action="{{ url_for('profile') }}" method="POST">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" class="form-control" value="{{ current_user.username or '' }}" placeholder="Enter username" required>
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" value="{{ current_user.email }}" readonly>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-save"></i> Save Profile</button>
+    </form>
+</div>
+{% endblock %}

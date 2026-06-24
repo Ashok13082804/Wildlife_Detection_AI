@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Admin - Wildlife AI{% endblock %}
+{% block content %}
+<div class="animate-up glass-panel">
+    <h2 class="text-gradient" style="margin-bottom: 2rem;"><i class="fas fa-database"></i> Local RAG Dataset Management</h2>
+    <div class="grid-2">
+        <div style="background: rgba(0,0,0,0.2); border: 1px solid var(--surface-border); padding: 2rem; border-radius: 16px;">
+            <h3 style="margin-bottom: 1rem; color: var(--text-primary);"><i class="fas fa-upload" style="color: var(--secondary);"></i> Upload Knowledge Document</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">Upload TXT, PDF, or CSV files to the offline knowledge base directory (`/knowledge_base`).</p>
+            <input type="file" class="form-control" style="margin-bottom: 1rem;" accept=".txt,.pdf,.csv">
+            <button class="btn btn-secondary" style="width: 100%;"><i class="fas fa-upload"></i> Upload</button>
+        </div>
+        <div style="background: rgba(0,0,0,0.2); border: 1px solid var(--surface-border); padding: 2rem; border-radius: 16px;">
+            <h3 style="margin-bottom: 1rem; color: var(--text-primary);"><i class="fas fa-sync" style="color: var(--warning);"></i> Rebuild Vector Store</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">Re-embeds all documents in the knowledge base using Sentence Transformers and stores them in ChromaDB.</p>
+            <button class="btn" style="width: 100%; background: linear-gradient(45deg, #f39c12, #d35400); color: white; border: none; padding: 0.8rem; border-radius: 50px; font-weight: 600;"><i class="fas fa-cogs"></i> Execute Rebuild</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

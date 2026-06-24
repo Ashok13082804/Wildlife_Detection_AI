@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Analytics - Wildlife AI{% endblock %}
+{% block content %}
+<div class="animate-up glass-panel">
+    <h2 class="text-gradient" style="margin-bottom: 2rem;"><i class="fas fa-chart-line"></i> Analytics Dashboard</h2>
+    <div class="grid-3" style="margin-bottom: 2rem;">
+        <div style="background: rgba(46, 204, 113, 0.1); padding: 2rem; border-radius: 16px; text-align: center; border: 1px solid var(--primary);">
+            <i class="fas fa-camera text-gradient" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+            <h1 style="font-size: 3rem; color: var(--text-primary); margin: 0;">{{ total }}</h1>
+            <p style="color: var(--text-secondary); text-transform: uppercase; font-weight: 600; font-size: 0.9rem;">Total Scans</p>
+        </div>
+        <div style="background: rgba(52, 152, 219, 0.1); padding: 2rem; border-radius: 16px; text-align: center; border: 1px solid var(--secondary);">
+            <i class="fas fa-check-circle text-gradient" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+            <h1 style="font-size: 3rem; color: var(--text-primary); margin: 0;">94.2%</h1>
+            <p style="color: var(--text-secondary); text-transform: uppercase; font-weight: 600; font-size: 0.9rem;">Average Confidence</p>
+        </div>
+        <div style="background: rgba(241, 196, 15, 0.1); padding: 2rem; border-radius: 16px; text-align: center; border: 1px solid var(--warning);">
+            <i class="fas fa-database text-gradient" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+            <h1 style="font-size: 3rem; color: var(--text-primary); margin: 0;">Offline</h1>
+            <p style="color: var(--text-secondary); text-transform: uppercase; font-weight: 600; font-size: 0.9rem;">RAG Engine Status</p>
+        </div>
+    </div>
+    <div style="background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 16px; border: 1px solid var(--surface-border); text-align: center;">
+        <h3 style="color: var(--text-secondary);">Additional charts and activity graphs will be rendered here.</h3>
+    </div>
+</div>
+{% endblock %}

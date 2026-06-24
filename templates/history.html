@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}History - Wildlife AI{% endblock %}
+{% block content %}
+<div class="animate-up glass-panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <h2 class="text-gradient" style="margin: 0;"><i class="fas fa-history"></i> Detection History</h2>
+        {% if history %}
+        <form action="{{ url_for('clear_history') }}" method="POST" onsubmit="return confirm('Are you sure you want to clear your entire detection history? This will delete all cached reports and images. This cannot be undone.');">
+            <button type="submit" class="btn" style="background: linear-gradient(45deg, #e74c3c, #c0392b); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-trash-alt"></i> Clear History
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div style="display: grid; gap: 1rem;">
+        {% for h in history %}
+        <div style="background: rgba(0,0,0,0.2); padding: 1rem 1.5rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--surface-border); flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h4 style="margin: 0; color: var(--text-primary);">{{ h.organism_name }}</h4>
+                <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">Detected on: {{ h.detected_at.strftime('%Y-%m-%d %H:%M') }} | Category: {{ h.category }}</p>
+            </div>
+            <div style="display: flex; gap: 0.8rem; align-items: center;">
+                <a href="{{ url_for('view_result', detection_id=h.id) }}" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">View Report</a>
+                <form action="{{ url_for('delete_detection', detection_id=h.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this detection history item? This will also remove associated files.');" style="display: inline;">
+                    <button type="submit" class="btn btn-outline" style="border-color: #e74c3c; color: #e74c3c; padding: 0.5rem 0.8rem; font-size: 0.9rem; cursor: pointer; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <p style="color: var(--text-secondary);">No detections yet. Go to the dashboard to scan an image!</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
