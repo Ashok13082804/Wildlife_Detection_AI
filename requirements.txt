@@ -14,6 +14,7 @@ sentence-transformers
 chromadb
 langchain
 langchain-community
+langchain-chroma
 langchain-huggingface
 wikipedia-api
 

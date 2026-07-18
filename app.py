@@ -1,4 +1,5 @@
 import os
+import multiprocessing
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, send_file
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -7,6 +8,13 @@ from models import db, User, DetectionHistory, OrganismCache, ChatHistory
 # Heavy AI/RAG modules are lazy-loaded below
 from pdf_generator import PDFReportGenerator
 from dotenv import load_dotenv
+
+# Fix: prevent semaphore leaks from PyTorch/YOLO multiprocessing workers
+# on macOS with Python 3.14 when Flask's debug reloader forks the process
+try:
+    multiprocessing.set_start_method('spawn', force=True)
+except RuntimeError:
+    pass  # already set
 
 load_dotenv()
 
@@ -49,7 +57,7 @@ def get_rag_system():
 
 @login_manager.user_loader
 def load_user(user_id):
-    return User.query.get(int(user_id))
+    return db.session.get(User, int(user_id))
 
 with app.app_context():
     db.create_all()

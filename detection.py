@@ -8,6 +8,9 @@ from PIL import Image, ImageEnhance, ImageDraw, ImageFont
 import numpy as np
 import cv2
 
+# Suppress PyTorch semaphore leak on macOS: use single-threaded DataLoader
+torch.set_num_threads(1)
+
 class ImageEnhancer:
     @staticmethod
     def enhance(img_path, contrast=1.2, sharpness=1.2):
@@ -66,6 +69,8 @@ class WildlifeDetector:
         # 1. Initialize YOLOv8 for Object Detection
         # Ultralytics will download the model to the current directory on the first run if not present
         self.yolo = YOLO(yolo_model_name)
+        # workers=0 ensures no subprocess DataLoader workers → no semaphore leaks
+        self.yolo.overrides['workers'] = 0
         
         # Define relevant animal classes in COCO dataset for YOLO (0-indexed)
         # 14: bird, 15: cat, 16: dog, 17: horse, 18: sheep, 19: cow, 20: elephant, 21: bear, 22: zebra, 23: giraffe
@@ -105,8 +110,8 @@ class WildlifeDetector:
             img = Image.open(img_path).convert('RGB')
             eval_path = img_path
             
-        # 1. YOLOv8 Detection
-        results = self.yolo(eval_path, classes=self.yolo_animal_classes, verbose=False)
+        # 1. YOLOv8 Detection (workers=0 → no subprocess DataLoader → no semaphore leaks)
+        results = self.yolo(eval_path, classes=self.yolo_animal_classes, verbose=False, workers=0)
         boxes = results[0].boxes
         
         detected_objects = []
